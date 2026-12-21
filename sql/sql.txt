@@ -1,0 +1,48 @@
+CREATE DATABASE IF NOT EXISTS doughnut_shop;
+USE doughnut_shop;
+
+CREATE TABLE doughnuts (
+    doughnut_id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(50) NOT NULL UNIQUE,
+    price DECIMAL(5, 2) NOT NULL CHECK (price > 0),
+    calories INT NOT NULL CHECK (calories >= 0),
+    in_stock BOOLEAN NOT NULL DEFAULT TRUE
+);
+
+CREATE TABLE orders (
+    order_id INT AUTO_INCREMENT PRIMARY KEY,
+    customer_name VARCHAR(60) NOT NULL,
+    doughnut_id INT NOT NULL,
+    quantity INT NOT NULL CHECK (quantity > 0),
+    order_date DATE NOT NULL,
+    FOREIGN KEY (doughnut_id) REFERENCES doughnuts(doughnut_id)
+);
+
+INSERT INTO doughnuts (name, price, calories, in_stock) VALUES
+('Glazed', 2.50, 260, TRUE),
+('Strawberry', 2.75, 250, TRUE),
+('Matcha', 3.00, 230, FALSE),
+('Sprinkles', 2.60, 300, TRUE),
+('Apple Fritter', 3.25, 350, TRUE);
+
+INSERT INTO orders (customer_name, doughnut_id, quantity, order_date) VALUES
+('Abby', 2, 3, '2025-12-03'),
+('Bob', 3, 8, '2026-01-12'),
+('Carl', 1, 5, '2026-01-13'),
+('Dean', 4, 7, '2026-01-15');
+
+INSERT INTO doughnuts (name, price, calories, in_stock) VALUES ('Bacon', 3.95, 380, TRUE);
+
+SELECT doughnut_id FROM doughnuts 
+ORDER BY price ASC;
+
+SELECT doughnut_id, name, price FROM doughnuts 
+WHERE price < 2.55 AND in_stock = TRUE;
+
+UPDATE doughnuts
+SET price = 3.10, in_stock = TRUE WHERE doughnut_id = 3;
+
+SELECT * FROM doughnuts;
+
+DELETE FROM orders WHERE order_id = 3; 
+SELECT * FROM orders;
