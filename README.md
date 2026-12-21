@@ -19,3 +19,7 @@ npm install --legacy-peer-deps
 node initdb.js
 mkdir -p public/images
 npm run dev
+
+
+For the sql project:
+Just copy paste into desired means of running sql code. 
