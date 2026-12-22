@@ -22,4 +22,4 @@ npm run dev
 
 
 For the sql project:
-Just copy paste into desired means of running sql code. 
+The sql project was made in mysql, and uses only basic functions so most compilers should work. 
